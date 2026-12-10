@@ -78,6 +78,33 @@ describe('vault authorization', () => {
     expect((await service.getAccessTokenForTest(hashSecret(redeemed.accessToken)))?.lastUsedAt).toBe(1_000)
   })
 
+  it('lets an explicit whole-vault share reach every path without owner management rights', async () => {
+    await fixture()
+    const now = Date.now()
+    const service = new SharedSpaceService({ now: () => now, baseUrl: 'http://localhost:3000' })
+    const proposal = await service.proposeSharedSpace({ ownerPrincipalId: 'owner', path: '/' })
+    expect(proposal.rootPath).toBe('')
+    expect(proposal.files).toEqual(['little-helpers/note.md', 'private.md'])
+    const confirmed = await service.confirmSharedSpace({
+      ownerPrincipalId: 'owner',
+      proposalId: proposal.proposalId,
+      confirmed: true,
+      permissions: ['read'],
+    })
+    const redeemed = await service.redeemSharedSpaceInvite({ inviteUrl: confirmed.inviteUrl })
+    const request = new Request('http://localhost', { headers: { authorization: `Bearer ${redeemed.accessToken}` } })
+
+    const principal = await resolveVaultPrincipal(request, now)
+    expect(principal).toMatchObject({ kind: 'shared', rootPath: '', permissions: ['read'] })
+    expect(isVaultPathInScope(principal!, 'private.md')).toBe(true)
+    expect(isVaultPathInScope(principal!, 'little-helpers/note.md')).toBe(true)
+    expect(() => assertVaultPathAccess(principal!, 'private.md', 'write')).toThrow()
+
+    const browse = await getVaultBrowseData({ folderPath: '', noteSlug: '', principal: principal! })
+    expect(browse.folder.notes.map((note) => note.relPath)).toContain('private.md')
+    expect((await requireSharedSpaceOwner(request)).response?.status).toBe(403)
+  })
+
   it('resolves durable owner-agent credentials with selected permissions but no management elevation', async () => {
     await fixture()
     const now = Date.now()

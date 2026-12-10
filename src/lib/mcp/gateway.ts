@@ -31,6 +31,7 @@ export type SharedSpaceConfirmationInput = {
   confirmed: boolean
   durationDays?: number
   permissions?: SharedSpacePermission[]
+  inviteTtlHours?: number
 }
 
 export type KnowledgeGateway = {
@@ -49,7 +50,7 @@ export type KnowledgeGateway = {
   getSharedSpace: (sharedSpaceId: string) => Promise<unknown>
   revokeSharedSpace: (sharedSpaceId: string) => Promise<unknown>
   redeemSharedSpaceInvite: (inviteUrl: string, idempotencyKey?: string | null) => Promise<unknown>
-  createSharedSpaceInvite: (sharedSpaceId: string) => Promise<unknown>
+  createSharedSpaceInvite: (sharedSpaceId: string, inviteTtlHours?: number) => Promise<unknown>
   extendSharedSpace: (input: { sharedSpaceId: string; durationDays: number; confirmed: boolean }) => Promise<unknown>
 }
 
@@ -353,9 +354,9 @@ export function createDirectKnowledgeGateway(principal: VaultPrincipal = OWNER_V
         idempotencyKey: idempotencyKey ?? deriveMcpIdempotencyKey(inviteUrl),
       })
     },
-    async createSharedSpaceInvite(sharedSpaceId) {
+    async createSharedSpaceInvite(sharedSpaceId, inviteTtlHours) {
       const { SharedSpaceService } = await import('../shared-spaces/service')
-      return new SharedSpaceService().createSharedSpaceInvite({ ownerPrincipalId: 'owner', sharedSpaceId })
+      return new SharedSpaceService().createSharedSpaceInvite({ ownerPrincipalId: 'owner', sharedSpaceId, inviteTtlHours })
     },
     async extendSharedSpace(input) {
       const { SharedSpaceService } = await import('../shared-spaces/service')
@@ -453,7 +454,10 @@ export function createRemoteKnowledgeGateway(config: {
       headers: { 'Idempotency-Key': idempotencyKey ?? deriveMcpIdempotencyKey(inviteUrl) },
       body: JSON.stringify({ inviteUrl }),
     }),
-    createSharedSpaceInvite: (sharedSpaceId) => request(`/api/shared-spaces/${encodeURIComponent(sharedSpaceId)}/invites`, { method: 'POST' }),
+    createSharedSpaceInvite: (sharedSpaceId, inviteTtlHours) => request(`/api/shared-spaces/${encodeURIComponent(sharedSpaceId)}/invites`, {
+      method: 'POST',
+      ...(inviteTtlHours == null ? {} : { body: JSON.stringify({ inviteTtlHours }) }),
+    }),
     extendSharedSpace: (input) => request(`/api/shared-spaces/${encodeURIComponent(input.sharedSpaceId)}/extend`, { method: 'POST', body: JSON.stringify(input) }),
   }
 }

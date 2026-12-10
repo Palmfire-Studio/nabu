@@ -50,6 +50,12 @@ const moveSchema = z.object({
 const permissionsSchema = z.array(z.enum(['read', 'write'])).min(1).max(2).optional()
 const sharedSpaceIdSchema = z.string().trim().min(1).max(256)
 const sharedSpaceDurationSchema = z.number().int().min(1).max(183).optional()
+const inviteTtlHoursSchema = z
+  .number()
+  .min(1)
+  .max(720)
+  .optional()
+  .describe('How many hours the one-time invite link stays valid (1-720, default 6). Never longer than the shared space itself.')
 const idempotencyKeySchema = z.string().trim().min(22).max(256).regex(/^[A-Za-z0-9._~-]+$/).optional()
 
 export type McpSurface = 'owner' | 'shared-read' | 'shared-read-write' | 'bootstrap'
@@ -262,7 +268,7 @@ function registerTools(server: McpServer, gateway: KnowledgeGateway, surface: Mc
     'propose_shared_space',
     {
       title: 'Propose shared space',
-      description: 'Preview a complete live recursive vault-folder scope. This has no sharing side effect.',
+      description: 'Preview a complete live recursive vault-folder scope. Use path "/" to share the whole vault. This has no sharing side effect.',
       inputSchema: z.object({ path: pathSchema, durationDays: sharedSpaceDurationSchema }),
       annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
     },
@@ -279,6 +285,7 @@ function registerTools(server: McpServer, gateway: KnowledgeGateway, surface: Mc
         confirmed: z.boolean(),
         durationDays: sharedSpaceDurationSchema,
         permissions: permissionsSchema,
+        inviteTtlHours: inviteTtlHoursSchema,
       }),
       annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: false, openWorldHint: false },
     },
@@ -325,10 +332,10 @@ function registerTools(server: McpServer, gateway: KnowledgeGateway, surface: Mc
     {
       title: 'Create another shared-space invite',
       description: 'Create another one-time invite for an active owned shared space.',
-      inputSchema: z.object({ sharedSpaceId: sharedSpaceIdSchema }),
+      inputSchema: z.object({ sharedSpaceId: sharedSpaceIdSchema, inviteTtlHours: inviteTtlHoursSchema }),
       annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: false, openWorldHint: false },
     },
-    (input) => callGateway(() => gateway.createSharedSpaceInvite(input.sharedSpaceId)),
+    (input) => callGateway(() => gateway.createSharedSpaceInvite(input.sharedSpaceId, input.inviteTtlHours)),
   )
 
   server.registerTool(

@@ -2,6 +2,7 @@ import { readFile } from 'node:fs/promises'
 import path from 'node:path'
 import {
   isPublicReadLinkPrincipal,
+  isVaultPathInScope,
   OWNER_VAULT_PRINCIPAL,
   assertVaultPathAccess,
   vaultPrincipalHeaders,
@@ -258,7 +259,7 @@ function isFullVaultPrincipal(principal: VaultPrincipal): boolean {
 }
 
 function isPathInPrincipalScope(principal: VaultPrincipal, relPath: string): boolean {
-  return isFullVaultPrincipal(principal) || relPath === principal.rootPath || relPath.startsWith(`${principal.rootPath}/`)
+  return isFullVaultPrincipal(principal) || isVaultPathInScope(principal, relPath)
 }
 
 const PUBLIC_INACCESSIBLE_LINK_TARGET = '#nabu-inaccessible'

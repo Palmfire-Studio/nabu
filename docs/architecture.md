@@ -45,7 +45,8 @@ The knowledge bank should stay private unless intentionally shared.
 
 ## Temporary shared spaces
 
-Shared spaces are durable server-side leases over a non-root vault folder. They
+Shared spaces are durable server-side leases over a vault folder, or over the
+whole vault when the owner explicitly proposes the path `/`. They
 are live recursive path boundaries, not snapshots: existing descendants are
 visible, and files or folders created later below the shared root become
 visible automatically. Parent folders, siblings, prefix-collision paths, and

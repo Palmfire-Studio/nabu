@@ -4,7 +4,9 @@ import os from 'node:os'
 import path from 'node:path'
 import {
   DEFAULT_SHARED_SPACE_DURATION_DAYS,
+  DEFAULT_INVITE_TTL_HOURS,
   INVITE_TTL_MS,
+  MAX_INVITE_TTL_HOURS,
   MAX_SHARED_SPACE_DURATION_DAYS,
   MIN_SHARED_SPACE_DURATION_DAYS,
   PROPOSAL_TTL_MS,
@@ -87,6 +89,55 @@ describe('shared-space service', () => {
         code: 'SHARED_SPACE_PATH_UNSAFE',
       })
     }
+  })
+
+  it('shares the whole vault only when the owner explicitly asks for "/"', async () => {
+    await createFixture({ 'top.md': '# Top', 'little-helpers/readme.md': '# Helpers' })
+    const service = new SharedSpaceService({ now: () => 1_000, baseUrl: 'https://nabu.example' })
+
+    const proposal = await service.proposeSharedSpace({ ownerPrincipalId: 'owner', path: '/' })
+    expect(proposal).toMatchObject({ rootPath: '', files: ['little-helpers/readme.md', 'top.md'], folders: ['little-helpers'] })
+
+    const confirmed = await service.confirmSharedSpace({ ownerPrincipalId: 'owner', proposalId: proposal.proposalId, confirmed: true })
+    expect(confirmed.rootPath).toBe('')
+    const redeemed = await service.redeemSharedSpaceInvite({ inviteUrl: confirmed.inviteUrl })
+    expect(redeemed.rootPath).toBe('')
+  })
+
+  it('defaults invites to six hours and lets the owner choose a lifetime within bounds', async () => {
+    await createFixture({ 'little-helpers/readme.md': '# Helpers' })
+    const hour = 60 * 60 * 1_000
+    const service = new SharedSpaceService({ now: () => 1_000, baseUrl: 'https://nabu.example' })
+    expect(DEFAULT_INVITE_TTL_HOURS).toBe(6)
+    expect(INVITE_TTL_MS).toBe(6 * hour)
+
+    const proposal = await service.proposeSharedSpace({ ownerPrincipalId: 'owner', path: 'little-helpers' })
+    await expect(service.confirmSharedSpace({
+      ownerPrincipalId: 'owner', proposalId: proposal.proposalId, confirmed: true, inviteTtlHours: 0,
+    })).rejects.toMatchObject({ code: 'SHARED_SPACE_INVITE_TTL_INVALID' })
+    const confirmed = await service.confirmSharedSpace({
+      ownerPrincipalId: 'owner', proposalId: proposal.proposalId, confirmed: true, durationDays: 90, inviteTtlHours: 48,
+    })
+    expect(confirmed.inviteExpiresAt).toBe(new Date(1_000 + 48 * hour).toISOString())
+    expect(confirmed.redemption.expiresAt).toBe(confirmed.inviteExpiresAt)
+
+    const replacement = await service.createSharedSpaceInvite({ ownerPrincipalId: 'owner', sharedSpaceId: confirmed.sharedSpaceId })
+    expect(replacement.inviteExpiresAt).toBe(new Date(1_000 + 6 * hour).toISOString())
+    const custom = await service.createSharedSpaceInvite({ ownerPrincipalId: 'owner', sharedSpaceId: confirmed.sharedSpaceId, inviteTtlHours: 12 })
+    expect(custom.inviteExpiresAt).toBe(new Date(1_000 + 12 * hour).toISOString())
+    await expect(service.createSharedSpaceInvite({
+      ownerPrincipalId: 'owner', sharedSpaceId: confirmed.sharedSpaceId, inviteTtlHours: MAX_INVITE_TTL_HOURS + 1,
+    })).rejects.toMatchObject({ code: 'SHARED_SPACE_INVITE_TTL_INVALID' })
+  })
+
+  it('never lets an invite outlive its shared space', async () => {
+    await createFixture({ 'little-helpers/readme.md': '# Helpers' })
+    const service = new SharedSpaceService({ now: () => 1_000, baseUrl: 'https://nabu.example' })
+    const proposal = await service.proposeSharedSpace({ ownerPrincipalId: 'owner', path: 'little-helpers' })
+    const confirmed = await service.confirmSharedSpace({
+      ownerPrincipalId: 'owner', proposalId: proposal.proposalId, confirmed: true, durationDays: 1, inviteTtlHours: MAX_INVITE_TTL_HOURS,
+    })
+    expect(confirmed.inviteExpiresAt).toBe(confirmed.sharedSpaceExpiresAt)
   })
 
   it('requires explicit confirmation and enforces lease duration bounds', async () => {

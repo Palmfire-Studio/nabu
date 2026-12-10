@@ -201,7 +201,11 @@ export async function requireVaultPrincipal(
 }
 
 export function isVaultPathInScope(principal: VaultPrincipal, normalizedPath: string): boolean {
-  return principal.kind === 'owner' || principal.kind === 'owner-agent' || normalizedPath === principal.rootPath || normalizedPath.startsWith(`${principal.rootPath}/`)
+  if (principal.kind === 'owner' || principal.kind === 'owner-agent') {
+    return true
+  }
+  // An empty shared root means the owner explicitly shared the whole vault.
+  return principal.rootPath === '' || normalizedPath === principal.rootPath || normalizedPath.startsWith(`${principal.rootPath}/`)
 }
 
 export function assertVaultPathAccess(

@@ -20,7 +20,12 @@ export const DEFAULT_SHARED_SPACE_DURATION_DAYS = 7
 export const MIN_SHARED_SPACE_DURATION_DAYS = 1
 export const MAX_SHARED_SPACE_DURATION_DAYS = 183
 export const SHARED_SPACE_DAY_MS = 24 * 60 * 60 * 1_000
-export const INVITE_TTL_MS = 60 * 60 * 1_000
+export const DEFAULT_INVITE_TTL_HOURS = 6
+export const MIN_INVITE_TTL_HOURS = 1
+export const MAX_INVITE_TTL_HOURS = 24 * 30
+export const INVITE_TTL_MS = DEFAULT_INVITE_TTL_HOURS * 60 * 60 * 1_000
+/** Path values that explicitly select the whole vault as the shared scope. */
+export const WHOLE_VAULT_PATHS = ['/'] as const
 export const PROPOSAL_TTL_MS = 10 * 60 * 1_000
 export const LIVE_SCOPE_WARNING = 'Any files or folders added under this path later will also be part of the shared space.'
 
@@ -58,6 +63,7 @@ type SharedSpaceConfirmationInput = {
   path?: string | null
   contractVersion?: number | null
   baseUrl?: string
+  inviteTtlHours?: number | null
 }
 
 type SharedSpaceInviteResult = {
@@ -106,7 +112,10 @@ function iso(value: number): string {
 
 function normalizeSharedRoot(input: string | null | undefined): string {
   if (typeof input !== 'string' || !input.trim()) {
-    throw new SharedSpaceError('A non-root folder path is required.', 'SHARED_SPACE_PATH_UNSAFE')
+    throw new SharedSpaceError('A folder path is required. Use "/" to share the whole vault.', 'SHARED_SPACE_PATH_UNSAFE')
+  }
+  if ((WHOLE_VAULT_PATHS as readonly string[]).includes(input.trim())) {
+    return ''
   }
 
   let normalized: string
@@ -117,7 +126,7 @@ function normalizeSharedRoot(input: string | null | undefined): string {
   }
 
   if (!normalized) {
-    throw new SharedSpaceError('The vault root cannot be shared.', 'SHARED_SPACE_PATH_UNSAFE')
+    throw new SharedSpaceError('The shared folder path is unsafe. Use "/" to share the whole vault.', 'SHARED_SPACE_PATH_UNSAFE')
   }
 
   return normalized
@@ -132,6 +141,9 @@ async function resolveRealSharedRoot(rootPath: string, relativePath: string): Pr
   }
   if (!rootStat.isDirectory() || rootStat.isSymbolicLink()) {
     throw new SharedSpaceError('The vault root must be a real directory.', 'SHARED_SPACE_PATH_UNSAFE')
+  }
+  if (relativePath === '') {
+    return path.resolve(rootPath)
   }
 
   let currentPath = rootPath
@@ -201,6 +213,17 @@ function normalizeDuration(durationDays: number | null | undefined): number {
     throw new SharedSpaceError(
       `Shared-space duration must be between ${MIN_SHARED_SPACE_DURATION_DAYS} and ${MAX_SHARED_SPACE_DURATION_DAYS} days.`,
       'SHARED_SPACE_DURATION_INVALID',
+    )
+  }
+  return value
+}
+
+export function normalizeInviteTtlHours(inviteTtlHours: number | null | undefined): number {
+  const value = inviteTtlHours ?? DEFAULT_INVITE_TTL_HOURS
+  if (typeof value !== 'number' || !Number.isFinite(value) || value < MIN_INVITE_TTL_HOURS || value > MAX_INVITE_TTL_HOURS) {
+    throw new SharedSpaceError(
+      `Invite lifetime must be between ${MIN_INVITE_TTL_HOURS} and ${MAX_INVITE_TTL_HOURS} hours.`,
+      'SHARED_SPACE_INVITE_TTL_INVALID',
     )
   }
   return value
@@ -373,6 +396,7 @@ export class SharedSpaceService {
     const permissions = proposalVersion === 2
       ? proposal.requestedPermissions ?? normalizePermissions(input.permissions)
       : normalizePermissions(input.permissions)
+    const inviteTtlMs = normalizeInviteTtlHours(input.inviteTtlHours) * 60 * 60 * 1_000
     const { rootPath: vaultRoot } = await getVaultConfig()
     await resolveRealSharedRoot(vaultRoot, proposal.rootPath)
 
@@ -391,7 +415,7 @@ export class SharedSpaceService {
       sharedSpaceId: space.id,
       tokenHash: hashSecret(secret),
       createdAt: now,
-      expiresAt: Math.min(now + INVITE_TTL_MS, space.expiresAt),
+      expiresAt: Math.min(now + inviteTtlMs, space.expiresAt),
       redeemedAt: null,
       redeemedByPrincipalId: null,
     }
@@ -502,7 +526,13 @@ export class SharedSpaceService {
     return toDetails(store.getSpace(space.id) ?? { ...space, revokedAt: this.now() })
   }
 
-  async createSharedSpaceInvite(input: { ownerPrincipalId: string; sharedSpaceId: string; baseUrl?: string }): Promise<SharedSpaceInviteResult> {
+  async createSharedSpaceInvite(input: {
+    ownerPrincipalId: string
+    sharedSpaceId: string
+    baseUrl?: string
+    inviteTtlHours?: number | null
+  }): Promise<SharedSpaceInviteResult> {
+    const inviteTtlMs = normalizeInviteTtlHours(input.inviteTtlHours) * 60 * 60 * 1_000
     const store = await getSharedSpaceStore()
     const space = store.getSpace(input.sharedSpaceId)
     const now = this.now()
@@ -510,7 +540,7 @@ export class SharedSpaceService {
       throw new SharedSpaceError('Shared space not found or expired.', 'SHARED_SPACE_NOT_FOUND', 404)
     }
     const secret = generateOpaqueSecret()
-    const inviteExpiresAt = Math.min(now + INVITE_TTL_MS, space.expiresAt)
+    const inviteExpiresAt = Math.min(now + inviteTtlMs, space.expiresAt)
     const canonicalBaseUrl = resolveCanonicalPublicUrl({ configuredBaseUrl: input.baseUrl ?? this.baseUrl })
     store.createInvite({
       id: generateId('invite'),

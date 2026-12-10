@@ -91,8 +91,10 @@ loopback hosts. OAuth discovery is intentionally outside the v1 flow.
 
 ## Shared-space credentials
 
-Shared-space invites are one-time capabilities. They are valid for one hour,
-contain an opaque random secret, and are invalid after redemption, lease
+Shared-space invites are one-time capabilities. They are valid for 6 hours by
+default; the owner can choose 1 to 720 hours with `inviteTtlHours` when
+confirming a space or creating another invite. An invite never outlives its
+shared space. Invites contain an opaque random secret, and are invalid after redemption, lease
 expiry, or revocation. Nabu persists only a SHA-256 hash of the invite secret.
 
 Redemption returns a new random access token. The token is scoped to exactly
@@ -130,8 +132,10 @@ filter private notes before constructing trees, indexes, search results,
 backlinks, neighborhoods, related notes, and graph data. Private parent and
 sibling paths are denied without returning their contents or metadata.
 
-The shared root cannot be the vault root, traversal paths, absolute paths,
-symlinks, or a path outside `KNOWLEDGE_PATH`. v1 has no exclusion rules: choose
+The shared root cannot be a traversal path, an absolute path, a symlink, or a
+path outside `KNOWLEDGE_PATH`. The owner can share the whole vault only by
+explicitly proposing the path `/`; that space still has its own lease, chosen
+permissions, and no owner management rights. v1 has no exclusion rules: choose
 a narrower root if a subtree should remain private.
 
 ## Concurrent writes
