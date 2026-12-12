@@ -16,7 +16,9 @@ import { Route as AgentsDotmdRouteImport } from './routes/agents[.]md'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as SettingsPersistentAgentsRouteImport } from './routes/settings/persistent-agents'
 import { Route as SettingsAgentsRouteImport } from './routes/settings/agents'
+import { Route as OauthSplatRouteImport } from './routes/oauth.$'
 import { Route as ApiHealthRouteImport } from './routes/api/health'
+import { Route as DotwellKnownSplatRouteImport } from './routes/[.]well-known.$'
 import { Route as ApiVaultIndexRouteImport } from './routes/api/vault/index'
 import { Route as ApiSharedSpacesIndexRouteImport } from './routes/api/shared-spaces/index'
 import { Route as ConnectAgentSecretRouteImport } from './routes/connect/agent/$secret'
@@ -79,9 +81,19 @@ const SettingsAgentsRoute = SettingsAgentsRouteImport.update({
   path: '/settings/agents',
   getParentRoute: () => rootRouteImport,
 } as any)
+const OauthSplatRoute = OauthSplatRouteImport.update({
+  id: '/oauth/$',
+  path: '/oauth/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiHealthRoute = ApiHealthRouteImport.update({
   id: '/api/health',
   path: '/api/health',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DotwellKnownSplatRoute = DotwellKnownSplatRouteImport.update({
+  id: '/.well-known/$',
+  path: '/.well-known/$',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiVaultIndexRoute = ApiVaultIndexRouteImport.update({
@@ -226,7 +238,9 @@ export interface FileRoutesByFullPath {
   '/login': typeof LoginRoute
   '/logout': typeof LogoutRoute
   '/mcp': typeof McpRoute
+  '/.well-known/$': typeof DotwellKnownSplatRoute
   '/api/health': typeof ApiHealthRoute
+  '/oauth/$': typeof OauthSplatRoute
   '/settings/agents': typeof SettingsAgentsRoute
   '/settings/persistent-agents': typeof SettingsPersistentAgentsRoute
   '/api/agent/bootstrap': typeof ApiAgentBootstrapRoute
@@ -261,7 +275,9 @@ export interface FileRoutesByTo {
   '/login': typeof LoginRoute
   '/logout': typeof LogoutRoute
   '/mcp': typeof McpRoute
+  '/.well-known/$': typeof DotwellKnownSplatRoute
   '/api/health': typeof ApiHealthRoute
+  '/oauth/$': typeof OauthSplatRoute
   '/settings/agents': typeof SettingsAgentsRoute
   '/settings/persistent-agents': typeof SettingsPersistentAgentsRoute
   '/api/agent/bootstrap': typeof ApiAgentBootstrapRoute
@@ -297,7 +313,9 @@ export interface FileRoutesById {
   '/login': typeof LoginRoute
   '/logout': typeof LogoutRoute
   '/mcp': typeof McpRoute
+  '/.well-known/$': typeof DotwellKnownSplatRoute
   '/api/health': typeof ApiHealthRoute
+  '/oauth/$': typeof OauthSplatRoute
   '/settings/agents': typeof SettingsAgentsRoute
   '/settings/persistent-agents': typeof SettingsPersistentAgentsRoute
   '/api/agent/bootstrap': typeof ApiAgentBootstrapRoute
@@ -334,7 +352,9 @@ export interface FileRouteTypes {
     | '/login'
     | '/logout'
     | '/mcp'
+    | '/.well-known/$'
     | '/api/health'
+    | '/oauth/$'
     | '/settings/agents'
     | '/settings/persistent-agents'
     | '/api/agent/bootstrap'
@@ -369,7 +389,9 @@ export interface FileRouteTypes {
     | '/login'
     | '/logout'
     | '/mcp'
+    | '/.well-known/$'
     | '/api/health'
+    | '/oauth/$'
     | '/settings/agents'
     | '/settings/persistent-agents'
     | '/api/agent/bootstrap'
@@ -404,7 +426,9 @@ export interface FileRouteTypes {
     | '/login'
     | '/logout'
     | '/mcp'
+    | '/.well-known/$'
     | '/api/health'
+    | '/oauth/$'
     | '/settings/agents'
     | '/settings/persistent-agents'
     | '/api/agent/bootstrap'
@@ -440,7 +464,9 @@ export interface RootRouteChildren {
   LoginRoute: typeof LoginRoute
   LogoutRoute: typeof LogoutRoute
   McpRoute: typeof McpRoute
+  DotwellKnownSplatRoute: typeof DotwellKnownSplatRoute
   ApiHealthRoute: typeof ApiHealthRoute
+  OauthSplatRoute: typeof OauthSplatRoute
   SettingsAgentsRoute: typeof SettingsAgentsRoute
   SettingsPersistentAgentsRoute: typeof SettingsPersistentAgentsRoute
   ApiAgentBootstrapRoute: typeof ApiAgentBootstrapRoute
@@ -517,11 +543,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SettingsAgentsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/oauth/$': {
+      id: '/oauth/$'
+      path: '/oauth/$'
+      fullPath: '/oauth/$'
+      preLoaderRoute: typeof OauthSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/health': {
       id: '/api/health'
       path: '/api/health'
       fullPath: '/api/health'
       preLoaderRoute: typeof ApiHealthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/.well-known/$': {
+      id: '/.well-known/$'
+      path: '/.well-known/$'
+      fullPath: '/.well-known/$'
+      preLoaderRoute: typeof DotwellKnownSplatRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/vault/': {
@@ -732,7 +772,9 @@ const rootRouteChildren: RootRouteChildren = {
   LoginRoute: LoginRoute,
   LogoutRoute: LogoutRoute,
   McpRoute: McpRoute,
+  DotwellKnownSplatRoute: DotwellKnownSplatRoute,
   ApiHealthRoute: ApiHealthRoute,
+  OauthSplatRoute: OauthSplatRoute,
   SettingsAgentsRoute: SettingsAgentsRoute,
   SettingsPersistentAgentsRoute: SettingsPersistentAgentsRoute,
   ApiAgentBootstrapRoute: ApiAgentBootstrapRoute,

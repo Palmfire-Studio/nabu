@@ -18,7 +18,8 @@
     "test": "vitest",
     "test:watch": "vitest",
     "test:bun": "vitest run",
-    "coverage": "vitest run --coverage"
+    "coverage": "vitest run --coverage",
+    "test:oauth": "node --test scripts/verify-duet-oauth.mjs"
   },
   "repository": {
     "type": "git",
