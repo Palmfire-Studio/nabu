@@ -1,4 +1,5 @@
 import { hashSecret } from '../shared-spaces/crypto'
+import { findPersistentAgent } from './persistent-agents'
 import { getSharedSpaceStore } from '../shared-spaces/store'
 import type { SharedSpacePermission } from '../shared-spaces/types'
 import { isAgentAuthenticatedRequest, isAuthenticatedRequest } from './session'
@@ -16,6 +17,7 @@ export type VaultPrincipal =
     }
   | {
       kind: 'owner-agent'
+      canManageSharedSpaces?: boolean
       principalId: string
       permissions: SharedSpacePermission[]
       rootPath: null
@@ -107,6 +109,17 @@ export async function resolveVaultPrincipal(
 
   const store = await getSharedSpaceStore()
   if (bearerToken) {
+    const persistent = await findPersistentAgent(bearerToken, nowMs)
+    if (persistent) {
+      return {
+        kind: 'owner-agent',
+        principalId: `owner-agent:${persistent.id}`,
+        permissions: persistent.permissions,
+        canManageSharedSpaces: false,
+        rootPath: null,
+        sharedSpaceId: null,
+      }
+    }
     const ownerAgentCredential = store.findOwnerAgentCredential(hashSecret(bearerToken), nowMs)
     if (ownerAgentCredential) {
       store.touchOwnerAgentCredential(ownerAgentCredential.id, nowMs)

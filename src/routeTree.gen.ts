@@ -9,51 +9,43 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as IndexRouteImport } from './routes/index'
-import { Route as AgentsDotmdRouteImport } from './routes/agents[.]md'
-import { Route as LoginRouteImport } from './routes/login'
-import { Route as LogoutRouteImport } from './routes/logout'
 import { Route as McpRouteImport } from './routes/mcp'
-import { Route as ApiHealthRouteImport } from './routes/api/health'
+import { Route as LogoutRouteImport } from './routes/logout'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as AgentsDotmdRouteImport } from './routes/agents[.]md'
+import { Route as IndexRouteImport } from './routes/index'
+import { Route as SettingsPersistentAgentsRouteImport } from './routes/settings/persistent-agents'
 import { Route as SettingsAgentsRouteImport } from './routes/settings/agents'
-import { Route as ApiAgentBootstrapRouteImport } from './routes/api/agent/bootstrap'
-import { Route as ApiAuthLoginRouteImport } from './routes/api/auth/login'
-import { Route as ApiSharedSpacesIndexRouteImport } from './routes/api/shared-spaces/index'
-import { Route as ApiSharedSpacesSharedSpaceIdRouteImport } from './routes/api/shared-spaces/$sharedSpaceId'
-import { Route as ApiSharedSpacesProposalsRouteImport } from './routes/api/shared-spaces/proposals'
+import { Route as ApiHealthRouteImport } from './routes/api/health'
 import { Route as ApiVaultIndexRouteImport } from './routes/api/vault/index'
-import { Route as ApiVaultAssetsRouteImport } from './routes/api/vault/assets'
-import { Route as ApiVaultFoldersRouteImport } from './routes/api/vault/folders'
-import { Route as ApiVaultPageRouteImport } from './routes/api/vault/page'
-import { Route as ApiVaultSearchRouteImport } from './routes/api/vault/search'
-import { Route as ApiVaultTreeRouteImport } from './routes/api/vault/tree'
+import { Route as ApiSharedSpacesIndexRouteImport } from './routes/api/shared-spaces/index'
 import { Route as ConnectAgentSecretRouteImport } from './routes/connect/agent/$secret'
-import { Route as ApiAgentConnectionsIndexRouteImport } from './routes/api/agent/connections/index'
-import { Route as ApiAgentConnectionsRedeemRouteImport } from './routes/api/agent/connections/redeem'
-import { Route as ApiSharedSpacesSharedSpaceIdExtendRouteImport } from './routes/api/shared-spaces/$sharedSpaceId/extend'
-import { Route as ApiSharedSpacesSharedSpaceIdInvitesRouteImport } from './routes/api/shared-spaces/$sharedSpaceId/invites'
-import { Route as ApiSharedSpacesSharedSpaceIdReadLinkRouteImport } from './routes/api/shared-spaces/$sharedSpaceId/read-link'
-import { Route as ApiSharedSpacesSharedSpaceIdRevokeRouteImport } from './routes/api/shared-spaces/$sharedSpaceId/revoke'
-import { Route as ApiSharedSpacesInvitesRedeemRouteImport } from './routes/api/shared-spaces/invites/redeem'
-import { Route as ApiVaultIndexStatsRouteImport } from './routes/api/vault/index/stats'
+import { Route as ApiVaultTreeRouteImport } from './routes/api/vault/tree'
+import { Route as ApiVaultSearchRouteImport } from './routes/api/vault/search'
+import { Route as ApiVaultPageRouteImport } from './routes/api/vault/page'
+import { Route as ApiVaultFoldersRouteImport } from './routes/api/vault/folders'
+import { Route as ApiVaultAssetsRouteImport } from './routes/api/vault/assets'
+import { Route as ApiSharedSpacesProposalsRouteImport } from './routes/api/shared-spaces/proposals'
+import { Route as ApiSharedSpacesSharedSpaceIdRouteImport } from './routes/api/shared-spaces/$sharedSpaceId'
+import { Route as ApiAuthLoginRouteImport } from './routes/api/auth/login'
+import { Route as ApiAgentPersistentRouteImport } from './routes/api/agent/persistent'
+import { Route as ApiAgentBootstrapRouteImport } from './routes/api/agent/bootstrap'
 import { Route as ApiVaultNotesIndexRouteImport } from './routes/api/vault/notes/index'
-import { Route as ApiVaultNotesSlugRouteImport } from './routes/api/vault/notes/$slug'
-import { Route as ApiVaultNotesByPathRouteImport } from './routes/api/vault/notes/by-path'
+import { Route as ApiAgentConnectionsIndexRouteImport } from './routes/api/agent/connections/index'
 import { Route as ApiVaultNotesNeighborhoodRouteImport } from './routes/api/vault/notes/neighborhood'
+import { Route as ApiVaultNotesByPathRouteImport } from './routes/api/vault/notes/by-path'
+import { Route as ApiVaultNotesSlugRouteImport } from './routes/api/vault/notes/$slug'
+import { Route as ApiVaultIndexStatsRouteImport } from './routes/api/vault/index/stats'
+import { Route as ApiSharedSpacesInvitesRedeemRouteImport } from './routes/api/shared-spaces/invites/redeem'
+import { Route as ApiSharedSpacesSharedSpaceIdRevokeRouteImport } from './routes/api/shared-spaces/$sharedSpaceId/revoke'
+import { Route as ApiSharedSpacesSharedSpaceIdReadLinkRouteImport } from './routes/api/shared-spaces/$sharedSpaceId/read-link'
+import { Route as ApiSharedSpacesSharedSpaceIdInvitesRouteImport } from './routes/api/shared-spaces/$sharedSpaceId/invites'
+import { Route as ApiSharedSpacesSharedSpaceIdExtendRouteImport } from './routes/api/shared-spaces/$sharedSpaceId/extend'
+import { Route as ApiAgentConnectionsRedeemRouteImport } from './routes/api/agent/connections/redeem'
 
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AgentsDotmdRoute = AgentsDotmdRouteImport.update({
-  id: '/agents.md',
-  path: '/agents.md',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LoginRoute = LoginRouteImport.update({
-  id: '/login',
-  path: '/login',
+const McpRoute = McpRouteImport.update({
+  id: '/mcp',
+  path: '/mcp',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LogoutRoute = LogoutRouteImport.update({
@@ -61,9 +53,30 @@ const LogoutRoute = LogoutRouteImport.update({
   path: '/logout',
   getParentRoute: () => rootRouteImport,
 } as any)
-const McpRoute = McpRouteImport.update({
-  id: '/mcp',
-  path: '/mcp',
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AgentsDotmdRoute = AgentsDotmdRouteImport.update({
+  id: '/agents.md',
+  path: '/agents.md',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsPersistentAgentsRoute =
+  SettingsPersistentAgentsRouteImport.update({
+    id: '/settings/persistent-agents',
+    path: '/settings/persistent-agents',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const SettingsAgentsRoute = SettingsAgentsRouteImport.update({
+  id: '/settings/agents',
+  path: '/settings/agents',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiHealthRoute = ApiHealthRouteImport.update({
@@ -71,19 +84,9 @@ const ApiHealthRoute = ApiHealthRouteImport.update({
   path: '/api/health',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SettingsAgentsRoute = SettingsAgentsRouteImport.update({
-  id: '/settings/agents',
-  path: '/settings/agents',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiAgentBootstrapRoute = ApiAgentBootstrapRouteImport.update({
-  id: '/api/agent/bootstrap',
-  path: '/api/agent/bootstrap',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiAuthLoginRoute = ApiAuthLoginRouteImport.update({
-  id: '/api/auth/login',
-  path: '/api/auth/login',
+const ApiVaultIndexRoute = ApiVaultIndexRouteImport.update({
+  id: '/api/vault/',
+  path: '/api/vault/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiSharedSpacesIndexRoute = ApiSharedSpacesIndexRouteImport.update({
@@ -91,41 +94,9 @@ const ApiSharedSpacesIndexRoute = ApiSharedSpacesIndexRouteImport.update({
   path: '/api/shared-spaces/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiSharedSpacesSharedSpaceIdRoute =
-  ApiSharedSpacesSharedSpaceIdRouteImport.update({
-    id: '/api/shared-spaces/$sharedSpaceId',
-    path: '/api/shared-spaces/$sharedSpaceId',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const ApiSharedSpacesProposalsRoute =
-  ApiSharedSpacesProposalsRouteImport.update({
-    id: '/api/shared-spaces/proposals',
-    path: '/api/shared-spaces/proposals',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const ApiVaultIndexRoute = ApiVaultIndexRouteImport.update({
-  id: '/api/vault/',
-  path: '/api/vault/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiVaultAssetsRoute = ApiVaultAssetsRouteImport.update({
-  id: '/api/vault/assets',
-  path: '/api/vault/assets',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiVaultFoldersRoute = ApiVaultFoldersRouteImport.update({
-  id: '/api/vault/folders',
-  path: '/api/vault/folders',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiVaultPageRoute = ApiVaultPageRouteImport.update({
-  id: '/api/vault/page',
-  path: '/api/vault/page',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiVaultSearchRoute = ApiVaultSearchRouteImport.update({
-  id: '/api/vault/search',
-  path: '/api/vault/search',
+const ConnectAgentSecretRoute = ConnectAgentSecretRouteImport.update({
+  id: '/connect/agent/$secret',
+  path: '/connect/agent/$secret',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiVaultTreeRoute = ApiVaultTreeRouteImport.update({
@@ -133,9 +104,56 @@ const ApiVaultTreeRoute = ApiVaultTreeRouteImport.update({
   path: '/api/vault/tree',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ConnectAgentSecretRoute = ConnectAgentSecretRouteImport.update({
-  id: '/connect/agent/$secret',
-  path: '/connect/agent/$secret',
+const ApiVaultSearchRoute = ApiVaultSearchRouteImport.update({
+  id: '/api/vault/search',
+  path: '/api/vault/search',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiVaultPageRoute = ApiVaultPageRouteImport.update({
+  id: '/api/vault/page',
+  path: '/api/vault/page',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiVaultFoldersRoute = ApiVaultFoldersRouteImport.update({
+  id: '/api/vault/folders',
+  path: '/api/vault/folders',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiVaultAssetsRoute = ApiVaultAssetsRouteImport.update({
+  id: '/api/vault/assets',
+  path: '/api/vault/assets',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiSharedSpacesProposalsRoute =
+  ApiSharedSpacesProposalsRouteImport.update({
+    id: '/api/shared-spaces/proposals',
+    path: '/api/shared-spaces/proposals',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiSharedSpacesSharedSpaceIdRoute =
+  ApiSharedSpacesSharedSpaceIdRouteImport.update({
+    id: '/api/shared-spaces/$sharedSpaceId',
+    path: '/api/shared-spaces/$sharedSpaceId',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiAuthLoginRoute = ApiAuthLoginRouteImport.update({
+  id: '/api/auth/login',
+  path: '/api/auth/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAgentPersistentRoute = ApiAgentPersistentRouteImport.update({
+  id: '/api/agent/persistent',
+  path: '/api/agent/persistent',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAgentBootstrapRoute = ApiAgentBootstrapRouteImport.update({
+  id: '/api/agent/bootstrap',
+  path: '/api/agent/bootstrap',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiVaultNotesIndexRoute = ApiVaultNotesIndexRouteImport.update({
+  id: '/api/vault/notes/',
+  path: '/api/vault/notes/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiAgentConnectionsIndexRoute =
@@ -144,22 +162,37 @@ const ApiAgentConnectionsIndexRoute =
     path: '/api/agent/connections/',
     getParentRoute: () => rootRouteImport,
   } as any)
-const ApiAgentConnectionsRedeemRoute =
-  ApiAgentConnectionsRedeemRouteImport.update({
-    id: '/api/agent/connections/redeem',
-    path: '/api/agent/connections/redeem',
+const ApiVaultNotesNeighborhoodRoute =
+  ApiVaultNotesNeighborhoodRouteImport.update({
+    id: '/api/vault/notes/neighborhood',
+    path: '/api/vault/notes/neighborhood',
     getParentRoute: () => rootRouteImport,
   } as any)
-const ApiSharedSpacesSharedSpaceIdExtendRoute =
-  ApiSharedSpacesSharedSpaceIdExtendRouteImport.update({
-    id: '/extend',
-    path: '/extend',
-    getParentRoute: () => ApiSharedSpacesSharedSpaceIdRoute,
+const ApiVaultNotesByPathRoute = ApiVaultNotesByPathRouteImport.update({
+  id: '/api/vault/notes/by-path',
+  path: '/api/vault/notes/by-path',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiVaultNotesSlugRoute = ApiVaultNotesSlugRouteImport.update({
+  id: '/api/vault/notes/$slug',
+  path: '/api/vault/notes/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiVaultIndexStatsRoute = ApiVaultIndexStatsRouteImport.update({
+  id: '/api/vault/index/stats',
+  path: '/api/vault/index/stats',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiSharedSpacesInvitesRedeemRoute =
+  ApiSharedSpacesInvitesRedeemRouteImport.update({
+    id: '/api/shared-spaces/invites/redeem',
+    path: '/api/shared-spaces/invites/redeem',
+    getParentRoute: () => rootRouteImport,
   } as any)
-const ApiSharedSpacesSharedSpaceIdInvitesRoute =
-  ApiSharedSpacesSharedSpaceIdInvitesRouteImport.update({
-    id: '/invites',
-    path: '/invites',
+const ApiSharedSpacesSharedSpaceIdRevokeRoute =
+  ApiSharedSpacesSharedSpaceIdRevokeRouteImport.update({
+    id: '/revoke',
+    path: '/revoke',
     getParentRoute: () => ApiSharedSpacesSharedSpaceIdRoute,
   } as any)
 const ApiSharedSpacesSharedSpaceIdReadLinkRoute =
@@ -168,42 +201,22 @@ const ApiSharedSpacesSharedSpaceIdReadLinkRoute =
     path: '/read-link',
     getParentRoute: () => ApiSharedSpacesSharedSpaceIdRoute,
   } as any)
-const ApiSharedSpacesSharedSpaceIdRevokeRoute =
-  ApiSharedSpacesSharedSpaceIdRevokeRouteImport.update({
-    id: '/revoke',
-    path: '/revoke',
+const ApiSharedSpacesSharedSpaceIdInvitesRoute =
+  ApiSharedSpacesSharedSpaceIdInvitesRouteImport.update({
+    id: '/invites',
+    path: '/invites',
     getParentRoute: () => ApiSharedSpacesSharedSpaceIdRoute,
   } as any)
-const ApiSharedSpacesInvitesRedeemRoute =
-  ApiSharedSpacesInvitesRedeemRouteImport.update({
-    id: '/api/shared-spaces/invites/redeem',
-    path: '/api/shared-spaces/invites/redeem',
-    getParentRoute: () => rootRouteImport,
+const ApiSharedSpacesSharedSpaceIdExtendRoute =
+  ApiSharedSpacesSharedSpaceIdExtendRouteImport.update({
+    id: '/extend',
+    path: '/extend',
+    getParentRoute: () => ApiSharedSpacesSharedSpaceIdRoute,
   } as any)
-const ApiVaultIndexStatsRoute = ApiVaultIndexStatsRouteImport.update({
-  id: '/api/vault/index/stats',
-  path: '/api/vault/index/stats',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiVaultNotesIndexRoute = ApiVaultNotesIndexRouteImport.update({
-  id: '/api/vault/notes/',
-  path: '/api/vault/notes/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiVaultNotesSlugRoute = ApiVaultNotesSlugRouteImport.update({
-  id: '/api/vault/notes/$slug',
-  path: '/api/vault/notes/$slug',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiVaultNotesByPathRoute = ApiVaultNotesByPathRouteImport.update({
-  id: '/api/vault/notes/by-path',
-  path: '/api/vault/notes/by-path',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiVaultNotesNeighborhoodRoute =
-  ApiVaultNotesNeighborhoodRouteImport.update({
-    id: '/api/vault/notes/neighborhood',
-    path: '/api/vault/notes/neighborhood',
+const ApiAgentConnectionsRedeemRoute =
+  ApiAgentConnectionsRedeemRouteImport.update({
+    id: '/api/agent/connections/redeem',
+    path: '/api/agent/connections/redeem',
     getParentRoute: () => rootRouteImport,
   } as any)
 
@@ -215,7 +228,9 @@ export interface FileRoutesByFullPath {
   '/mcp': typeof McpRoute
   '/api/health': typeof ApiHealthRoute
   '/settings/agents': typeof SettingsAgentsRoute
+  '/settings/persistent-agents': typeof SettingsPersistentAgentsRoute
   '/api/agent/bootstrap': typeof ApiAgentBootstrapRoute
+  '/api/agent/persistent': typeof ApiAgentPersistentRoute
   '/api/auth/login': typeof ApiAuthLoginRoute
   '/api/shared-spaces/$sharedSpaceId': typeof ApiSharedSpacesSharedSpaceIdRouteWithChildren
   '/api/shared-spaces/proposals': typeof ApiSharedSpacesProposalsRoute
@@ -248,7 +263,9 @@ export interface FileRoutesByTo {
   '/mcp': typeof McpRoute
   '/api/health': typeof ApiHealthRoute
   '/settings/agents': typeof SettingsAgentsRoute
+  '/settings/persistent-agents': typeof SettingsPersistentAgentsRoute
   '/api/agent/bootstrap': typeof ApiAgentBootstrapRoute
+  '/api/agent/persistent': typeof ApiAgentPersistentRoute
   '/api/auth/login': typeof ApiAuthLoginRoute
   '/api/shared-spaces/$sharedSpaceId': typeof ApiSharedSpacesSharedSpaceIdRouteWithChildren
   '/api/shared-spaces/proposals': typeof ApiSharedSpacesProposalsRoute
@@ -282,7 +299,9 @@ export interface FileRoutesById {
   '/mcp': typeof McpRoute
   '/api/health': typeof ApiHealthRoute
   '/settings/agents': typeof SettingsAgentsRoute
+  '/settings/persistent-agents': typeof SettingsPersistentAgentsRoute
   '/api/agent/bootstrap': typeof ApiAgentBootstrapRoute
+  '/api/agent/persistent': typeof ApiAgentPersistentRoute
   '/api/auth/login': typeof ApiAuthLoginRoute
   '/api/shared-spaces/$sharedSpaceId': typeof ApiSharedSpacesSharedSpaceIdRouteWithChildren
   '/api/shared-spaces/proposals': typeof ApiSharedSpacesProposalsRoute
@@ -317,7 +336,9 @@ export interface FileRouteTypes {
     | '/mcp'
     | '/api/health'
     | '/settings/agents'
+    | '/settings/persistent-agents'
     | '/api/agent/bootstrap'
+    | '/api/agent/persistent'
     | '/api/auth/login'
     | '/api/shared-spaces/$sharedSpaceId'
     | '/api/shared-spaces/proposals'
@@ -350,7 +371,9 @@ export interface FileRouteTypes {
     | '/mcp'
     | '/api/health'
     | '/settings/agents'
+    | '/settings/persistent-agents'
     | '/api/agent/bootstrap'
+    | '/api/agent/persistent'
     | '/api/auth/login'
     | '/api/shared-spaces/$sharedSpaceId'
     | '/api/shared-spaces/proposals'
@@ -383,7 +406,9 @@ export interface FileRouteTypes {
     | '/mcp'
     | '/api/health'
     | '/settings/agents'
+    | '/settings/persistent-agents'
     | '/api/agent/bootstrap'
+    | '/api/agent/persistent'
     | '/api/auth/login'
     | '/api/shared-spaces/$sharedSpaceId'
     | '/api/shared-spaces/proposals'
@@ -417,7 +442,9 @@ export interface RootRouteChildren {
   McpRoute: typeof McpRoute
   ApiHealthRoute: typeof ApiHealthRoute
   SettingsAgentsRoute: typeof SettingsAgentsRoute
+  SettingsPersistentAgentsRoute: typeof SettingsPersistentAgentsRoute
   ApiAgentBootstrapRoute: typeof ApiAgentBootstrapRoute
+  ApiAgentPersistentRoute: typeof ApiAgentPersistentRoute
   ApiAuthLoginRoute: typeof ApiAuthLoginRoute
   ApiSharedSpacesSharedSpaceIdRoute: typeof ApiSharedSpacesSharedSpaceIdRouteWithChildren
   ApiSharedSpacesProposalsRoute: typeof ApiSharedSpacesProposalsRoute
@@ -441,25 +468,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/agents.md': {
-      id: '/agents.md'
-      path: '/agents.md'
-      fullPath: '/agents.md'
-      preLoaderRoute: typeof AgentsDotmdRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/login': {
-      id: '/login'
-      path: '/login'
-      fullPath: '/login'
-      preLoaderRoute: typeof LoginRouteImport
+    '/mcp': {
+      id: '/mcp'
+      path: '/mcp'
+      fullPath: '/mcp'
+      preLoaderRoute: typeof McpRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/logout': {
@@ -469,18 +482,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LogoutRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/mcp': {
-      id: '/mcp'
-      path: '/mcp'
-      fullPath: '/mcp'
-      preLoaderRoute: typeof McpRouteImport
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/health': {
-      id: '/api/health'
-      path: '/api/health'
-      fullPath: '/api/health'
-      preLoaderRoute: typeof ApiHealthRouteImport
+    '/agents.md': {
+      id: '/agents.md'
+      path: '/agents.md'
+      fullPath: '/agents.md'
+      preLoaderRoute: typeof AgentsDotmdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings/persistent-agents': {
+      id: '/settings/persistent-agents'
+      path: '/settings/persistent-agents'
+      fullPath: '/settings/persistent-agents'
+      preLoaderRoute: typeof SettingsPersistentAgentsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/settings/agents': {
@@ -490,39 +517,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SettingsAgentsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/agent/bootstrap': {
-      id: '/api/agent/bootstrap'
-      path: '/api/agent/bootstrap'
-      fullPath: '/api/agent/bootstrap'
-      preLoaderRoute: typeof ApiAgentBootstrapRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/auth/login': {
-      id: '/api/auth/login'
-      path: '/api/auth/login'
-      fullPath: '/api/auth/login'
-      preLoaderRoute: typeof ApiAuthLoginRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/shared-spaces/': {
-      id: '/api/shared-spaces/'
-      path: '/api/shared-spaces'
-      fullPath: '/api/shared-spaces/'
-      preLoaderRoute: typeof ApiSharedSpacesIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/shared-spaces/$sharedSpaceId': {
-      id: '/api/shared-spaces/$sharedSpaceId'
-      path: '/api/shared-spaces/$sharedSpaceId'
-      fullPath: '/api/shared-spaces/$sharedSpaceId'
-      preLoaderRoute: typeof ApiSharedSpacesSharedSpaceIdRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/shared-spaces/proposals': {
-      id: '/api/shared-spaces/proposals'
-      path: '/api/shared-spaces/proposals'
-      fullPath: '/api/shared-spaces/proposals'
-      preLoaderRoute: typeof ApiSharedSpacesProposalsRouteImport
+    '/api/health': {
+      id: '/api/health'
+      path: '/api/health'
+      fullPath: '/api/health'
+      preLoaderRoute: typeof ApiHealthRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/vault/': {
@@ -532,39 +531,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiVaultIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/vault/assets': {
-      id: '/api/vault/assets'
-      path: '/api/vault/assets'
-      fullPath: '/api/vault/assets'
-      preLoaderRoute: typeof ApiVaultAssetsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/vault/folders': {
-      id: '/api/vault/folders'
-      path: '/api/vault/folders'
-      fullPath: '/api/vault/folders'
-      preLoaderRoute: typeof ApiVaultFoldersRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/vault/page': {
-      id: '/api/vault/page'
-      path: '/api/vault/page'
-      fullPath: '/api/vault/page'
-      preLoaderRoute: typeof ApiVaultPageRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/vault/search': {
-      id: '/api/vault/search'
-      path: '/api/vault/search'
-      fullPath: '/api/vault/search'
-      preLoaderRoute: typeof ApiVaultSearchRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/vault/tree': {
-      id: '/api/vault/tree'
-      path: '/api/vault/tree'
-      fullPath: '/api/vault/tree'
-      preLoaderRoute: typeof ApiVaultTreeRouteImport
+    '/api/shared-spaces/': {
+      id: '/api/shared-spaces/'
+      path: '/api/shared-spaces'
+      fullPath: '/api/shared-spaces/'
+      preLoaderRoute: typeof ApiSharedSpacesIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/connect/agent/$secret': {
@@ -574,60 +545,74 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ConnectAgentSecretRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/agent/connections/': {
-      id: '/api/agent/connections/'
-      path: '/api/agent/connections'
-      fullPath: '/api/agent/connections/'
-      preLoaderRoute: typeof ApiAgentConnectionsIndexRouteImport
+    '/api/vault/tree': {
+      id: '/api/vault/tree'
+      path: '/api/vault/tree'
+      fullPath: '/api/vault/tree'
+      preLoaderRoute: typeof ApiVaultTreeRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/agent/connections/redeem': {
-      id: '/api/agent/connections/redeem'
-      path: '/api/agent/connections/redeem'
-      fullPath: '/api/agent/connections/redeem'
-      preLoaderRoute: typeof ApiAgentConnectionsRedeemRouteImport
+    '/api/vault/search': {
+      id: '/api/vault/search'
+      path: '/api/vault/search'
+      fullPath: '/api/vault/search'
+      preLoaderRoute: typeof ApiVaultSearchRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/shared-spaces/$sharedSpaceId/extend': {
-      id: '/api/shared-spaces/$sharedSpaceId/extend'
-      path: '/extend'
-      fullPath: '/api/shared-spaces/$sharedSpaceId/extend'
-      preLoaderRoute: typeof ApiSharedSpacesSharedSpaceIdExtendRouteImport
-      parentRoute: typeof ApiSharedSpacesSharedSpaceIdRoute
-    }
-    '/api/shared-spaces/$sharedSpaceId/invites': {
-      id: '/api/shared-spaces/$sharedSpaceId/invites'
-      path: '/invites'
-      fullPath: '/api/shared-spaces/$sharedSpaceId/invites'
-      preLoaderRoute: typeof ApiSharedSpacesSharedSpaceIdInvitesRouteImport
-      parentRoute: typeof ApiSharedSpacesSharedSpaceIdRoute
-    }
-    '/api/shared-spaces/$sharedSpaceId/read-link': {
-      id: '/api/shared-spaces/$sharedSpaceId/read-link'
-      path: '/read-link'
-      fullPath: '/api/shared-spaces/$sharedSpaceId/read-link'
-      preLoaderRoute: typeof ApiSharedSpacesSharedSpaceIdReadLinkRouteImport
-      parentRoute: typeof ApiSharedSpacesSharedSpaceIdRoute
-    }
-    '/api/shared-spaces/$sharedSpaceId/revoke': {
-      id: '/api/shared-spaces/$sharedSpaceId/revoke'
-      path: '/revoke'
-      fullPath: '/api/shared-spaces/$sharedSpaceId/revoke'
-      preLoaderRoute: typeof ApiSharedSpacesSharedSpaceIdRevokeRouteImport
-      parentRoute: typeof ApiSharedSpacesSharedSpaceIdRoute
-    }
-    '/api/shared-spaces/invites/redeem': {
-      id: '/api/shared-spaces/invites/redeem'
-      path: '/api/shared-spaces/invites/redeem'
-      fullPath: '/api/shared-spaces/invites/redeem'
-      preLoaderRoute: typeof ApiSharedSpacesInvitesRedeemRouteImport
+    '/api/vault/page': {
+      id: '/api/vault/page'
+      path: '/api/vault/page'
+      fullPath: '/api/vault/page'
+      preLoaderRoute: typeof ApiVaultPageRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/vault/index/stats': {
-      id: '/api/vault/index/stats'
-      path: '/api/vault/index/stats'
-      fullPath: '/api/vault/index/stats'
-      preLoaderRoute: typeof ApiVaultIndexStatsRouteImport
+    '/api/vault/folders': {
+      id: '/api/vault/folders'
+      path: '/api/vault/folders'
+      fullPath: '/api/vault/folders'
+      preLoaderRoute: typeof ApiVaultFoldersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/vault/assets': {
+      id: '/api/vault/assets'
+      path: '/api/vault/assets'
+      fullPath: '/api/vault/assets'
+      preLoaderRoute: typeof ApiVaultAssetsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/shared-spaces/proposals': {
+      id: '/api/shared-spaces/proposals'
+      path: '/api/shared-spaces/proposals'
+      fullPath: '/api/shared-spaces/proposals'
+      preLoaderRoute: typeof ApiSharedSpacesProposalsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/shared-spaces/$sharedSpaceId': {
+      id: '/api/shared-spaces/$sharedSpaceId'
+      path: '/api/shared-spaces/$sharedSpaceId'
+      fullPath: '/api/shared-spaces/$sharedSpaceId'
+      preLoaderRoute: typeof ApiSharedSpacesSharedSpaceIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/auth/login': {
+      id: '/api/auth/login'
+      path: '/api/auth/login'
+      fullPath: '/api/auth/login'
+      preLoaderRoute: typeof ApiAuthLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/agent/persistent': {
+      id: '/api/agent/persistent'
+      path: '/api/agent/persistent'
+      fullPath: '/api/agent/persistent'
+      preLoaderRoute: typeof ApiAgentPersistentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/agent/bootstrap': {
+      id: '/api/agent/bootstrap'
+      path: '/api/agent/bootstrap'
+      fullPath: '/api/agent/bootstrap'
+      preLoaderRoute: typeof ApiAgentBootstrapRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/vault/notes/': {
@@ -637,11 +622,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiVaultNotesIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/vault/notes/$slug': {
-      id: '/api/vault/notes/$slug'
-      path: '/api/vault/notes/$slug'
-      fullPath: '/api/vault/notes/$slug'
-      preLoaderRoute: typeof ApiVaultNotesSlugRouteImport
+    '/api/agent/connections/': {
+      id: '/api/agent/connections/'
+      path: '/api/agent/connections'
+      fullPath: '/api/agent/connections/'
+      preLoaderRoute: typeof ApiAgentConnectionsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/vault/notes/neighborhood': {
+      id: '/api/vault/notes/neighborhood'
+      path: '/api/vault/notes/neighborhood'
+      fullPath: '/api/vault/notes/neighborhood'
+      preLoaderRoute: typeof ApiVaultNotesNeighborhoodRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/vault/notes/by-path': {
@@ -651,11 +643,60 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiVaultNotesByPathRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/vault/notes/neighborhood': {
-      id: '/api/vault/notes/neighborhood'
-      path: '/api/vault/notes/neighborhood'
-      fullPath: '/api/vault/notes/neighborhood'
-      preLoaderRoute: typeof ApiVaultNotesNeighborhoodRouteImport
+    '/api/vault/notes/$slug': {
+      id: '/api/vault/notes/$slug'
+      path: '/api/vault/notes/$slug'
+      fullPath: '/api/vault/notes/$slug'
+      preLoaderRoute: typeof ApiVaultNotesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/vault/index/stats': {
+      id: '/api/vault/index/stats'
+      path: '/api/vault/index/stats'
+      fullPath: '/api/vault/index/stats'
+      preLoaderRoute: typeof ApiVaultIndexStatsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/shared-spaces/invites/redeem': {
+      id: '/api/shared-spaces/invites/redeem'
+      path: '/api/shared-spaces/invites/redeem'
+      fullPath: '/api/shared-spaces/invites/redeem'
+      preLoaderRoute: typeof ApiSharedSpacesInvitesRedeemRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/shared-spaces/$sharedSpaceId/revoke': {
+      id: '/api/shared-spaces/$sharedSpaceId/revoke'
+      path: '/revoke'
+      fullPath: '/api/shared-spaces/$sharedSpaceId/revoke'
+      preLoaderRoute: typeof ApiSharedSpacesSharedSpaceIdRevokeRouteImport
+      parentRoute: typeof ApiSharedSpacesSharedSpaceIdRoute
+    }
+    '/api/shared-spaces/$sharedSpaceId/read-link': {
+      id: '/api/shared-spaces/$sharedSpaceId/read-link'
+      path: '/read-link'
+      fullPath: '/api/shared-spaces/$sharedSpaceId/read-link'
+      preLoaderRoute: typeof ApiSharedSpacesSharedSpaceIdReadLinkRouteImport
+      parentRoute: typeof ApiSharedSpacesSharedSpaceIdRoute
+    }
+    '/api/shared-spaces/$sharedSpaceId/invites': {
+      id: '/api/shared-spaces/$sharedSpaceId/invites'
+      path: '/invites'
+      fullPath: '/api/shared-spaces/$sharedSpaceId/invites'
+      preLoaderRoute: typeof ApiSharedSpacesSharedSpaceIdInvitesRouteImport
+      parentRoute: typeof ApiSharedSpacesSharedSpaceIdRoute
+    }
+    '/api/shared-spaces/$sharedSpaceId/extend': {
+      id: '/api/shared-spaces/$sharedSpaceId/extend'
+      path: '/extend'
+      fullPath: '/api/shared-spaces/$sharedSpaceId/extend'
+      preLoaderRoute: typeof ApiSharedSpacesSharedSpaceIdExtendRouteImport
+      parentRoute: typeof ApiSharedSpacesSharedSpaceIdRoute
+    }
+    '/api/agent/connections/redeem': {
+      id: '/api/agent/connections/redeem'
+      path: '/api/agent/connections/redeem'
+      fullPath: '/api/agent/connections/redeem'
+      preLoaderRoute: typeof ApiAgentConnectionsRedeemRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -693,7 +734,9 @@ const rootRouteChildren: RootRouteChildren = {
   McpRoute: McpRoute,
   ApiHealthRoute: ApiHealthRoute,
   SettingsAgentsRoute: SettingsAgentsRoute,
+  SettingsPersistentAgentsRoute: SettingsPersistentAgentsRoute,
   ApiAgentBootstrapRoute: ApiAgentBootstrapRoute,
+  ApiAgentPersistentRoute: ApiAgentPersistentRoute,
   ApiAuthLoginRoute: ApiAuthLoginRoute,
   ApiSharedSpacesSharedSpaceIdRoute:
     ApiSharedSpacesSharedSpaceIdRouteWithChildren,
