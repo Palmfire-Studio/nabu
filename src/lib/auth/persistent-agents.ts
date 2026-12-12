@@ -107,3 +107,29 @@ export async function rotatePersistentAgent(id: string, now = Date.now()): Promi
 export async function revokePersistentAgent(id: string, now = Date.now()): Promise<boolean> {
   return database(db => Number(db.prepare('UPDATE persistent_agents SET revoked_at=COALESCE(revoked_at,?) WHERE id=?').run(now, id).changes) === 1)
 }
+
+// Called only after the root-controlled OAuth operator has approved an exact PKCE request.
+export async function provisionDuetOAuthIdentity(): Promise<{ id: string; generation: number }> {
+  return database(db => {
+    db.exec('BEGIN IMMEDIATE')
+    try {
+      const rows = db.prepare("SELECT * FROM persistent_agents WHERE name='duet' AND revoked_at IS NULL").all() as Row[]
+      if (rows.length > 1) throw new PersistentAgentError('Ambiguous duet identity; operator review required.')
+      let row = rows[0]
+      if (!row) {
+        const id = `persistent-agent-${randomUUID()}`, now = Date.now()
+        // No usable static bearer credential is created or persisted by this enrollment.
+        db.prepare('INSERT INTO persistent_agents (id,name,permissions_json,token_hash,created_at,rotated_at) VALUES (?,?,?,?,?,?)')
+          .run(id, 'duet', JSON.stringify(['read','write']), hash(randomBytes(32).toString('hex')), now, now)
+        row = db.prepare('SELECT * FROM persistent_agents WHERE id=?').get(id) as Row
+      }
+      if (JSON.stringify(metadata(row).permissions) !== JSON.stringify(['read','write'])) throw new PersistentAgentError('Existing duet permission scope differs.')
+      db.exec('COMMIT')
+      return { id: String(row.id), generation: Number(row.rotated_at) }
+    } catch (error) { db.exec('ROLLBACK'); throw error }
+  })
+}
+export async function validateDuetOAuthIdentity(binding: { id?: string; generation?: number }): Promise<boolean> {
+  const agents = await listPersistentAgents()
+  return agents.some(a => a.id === binding.id && a.name === 'duet' && a.revokedAt === null && a.rotatedAt === binding.generation)
+}

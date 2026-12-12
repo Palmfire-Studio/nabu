@@ -5,6 +5,8 @@ export default defineConfig({
   plugins: [react()],
   test: {
     environment: 'jsdom',
+    // Run the server-only OAuth module natively, including Node 22's SQLite API.
+    server: { deps: { external: [/duet-oauth\.mjs$/] } },
     globals: true,
     setupFiles: ['./src/test/setup.ts'],
     coverage: {

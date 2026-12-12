@@ -1,3 +1,4 @@
+import { resolveDuetOAuthIdentity } from './duet-oauth-server'
 import { hashSecret } from '../shared-spaces/crypto'
 import { findPersistentAgent } from './persistent-agents'
 import { getSharedSpaceStore } from '../shared-spaces/store'
@@ -109,6 +110,8 @@ export async function resolveVaultPrincipal(
 
   const store = await getSharedSpaceStore()
   if (bearerToken) {
+    const oauth = await resolveDuetOAuthIdentity(bearerToken)
+    if (oauth) return {kind:'owner-agent',principalId:`owner-agent:${oauth.id}`,permissions:['read','write'],canManageSharedSpaces:false,rootPath:null,sharedSpaceId:null}
     const persistent = await findPersistentAgent(bearerToken, nowMs)
     if (persistent) {
       return {
